@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>OUR GOLDEN MEMORIES — আমাদের সোনালি স্মৃতির পাতা | JAMIA RAHMANIA</title>
+  <meta name="description" content="The Unforgettable Journey of Jamia Rahmania — আমাদের সোনালি স্মৃতির পাতা। একটি আধুনিক ইসলামিক মেমোরিজ আর্কাইভ।" />
+
+  <!-- Google Fonts: Bengali, English & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Supabase JS SDK (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <!-- Islamic Geometric Ambient Background -->
+  <div class="islamic-bg-pattern" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar (Clean: Brand + Language Selector + Hamburger Menu ONLY) -->
+  <header class="top-navbar" id="topNavbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-compact" onclick="navigateToSection('home')">
+        <img src="assets/images/logo.svg" alt="Jamia Rahmania Logo" class="nav-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-inst">JAMIA RAHMANIA</span>
+          <span class="brand-sub-mini" data-i18n="site_bn_title">আমাদের সোনালি স্মৃতির পাতা</span>
+        </div>
+      </a>
+
+      <div class="nav-controls">
+        <!-- 3-Language Selector (Top Right) -->
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
+        </div>
+
+        <!-- Hamburger Menu Trigger -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open Menu" aria-expanded="false" onclick="toggleDrawer()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Navigation Drawer (All 12 Menu Items) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <img src="assets/images/logo.svg" alt="Logo" />
+        <div>
+          <h3>OUR GOLDEN MEMORIES</h3>
+          <p>JAMIA RAHMANIA</p>
+        </div>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-links">
+      <a href="#home" class="drawer-link active" data-target="home" onclick="handleMenuClick('home')">
+        <i class="fa-solid fa-mosque"></i> <span data-i18n="menu_home">Home</span>
+      </a>
+      <a href="#photo-gallery" class="drawer-link" data-target="photo-gallery" onclick="handleMenuClick('photo-gallery')">
+        <i class="fa-solid fa-images"></i> <span data-i18n="menu_photos">Student Photo Gallery</span>
+      </a>
+      <a href="#video-gallery" class="drawer-link" data-target="video-gallery" onclick="handleMenuClick('video-gallery')">
+        <i class="fa-solid fa-film"></i> <span data-i18n="menu_videos">Student Video Gallery</span>
+      </a>
+      <a href="#classroom-memories" class="drawer-link" data-target="classroom-memories" onclick="handleMenuClick('classroom-memories')">
+        <i class="fa-solid fa-book-quran"></i> <span data-i18n="menu_classroom">Classroom Memories</span>
+      </a>
+      <a href="#our-teachers" class="drawer-link" data-target="our-teachers" onclick="handleMenuClick('our-teachers')">
+        <i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="menu_teachers">Our Teachers</span>
+      </a>
+      <a href="#friends-forever" class="drawer-link" data-target="friends-forever" onclick="handleMenuClick('friends-forever')">
+        <i class="fa-solid fa-user-group"></i> <span data-i18n="menu_friends">Friends Forever</span>
+      </a>
+      <a href="#programs-competitions" class="drawer-link" data-target="programs-competitions" onclick="handleMenuClick('programs-competitions')">
+        <i class="fa-solid fa-trophy"></i> <span data-i18n="menu_programs">Programs &amp; Competitions</span>
+      </a>
+      <a href="#farewell-memories" class="drawer-link" data-target="farewell-memories" onclick="handleMenuClick('farewell-memories')">
+        <i class="fa-solid fa-heart-crack"></i> <span data-i18n="menu_farewell">Farewell Memories</span>
+      </a>
+      <a href="#year-wise" class="drawer-link" data-target="year-wise" onclick="handleMenuClick('year-wise')">
+        <i class="fa-solid fa-calendar-days"></i> <span data-i18n="menu_yearwise">Year Wise Memories</span>
+      </a>
+      <a href="#special-moments" class="drawer-link" data-target="special-moments" onclick="handleMenuClick('special-moments')">
+        <i class="fa-solid fa-star-and-crescent"></i> <span data-i18n="menu_special">Special Moments</span>
+      </a>
+      <a href="#write-memories" class="drawer-link" data-target="write-memories" onclick="handleMenuClick('write-memories')">
+        <i class="fa-solid fa-pen-nib"></i> <span data-i18n="menu_write">Write Your Memories</span>
+      </a>
+      <a href="#guestbook" class="drawer-link" data-target="guestbook" onclick="handleMenuClick('guestbook')">
+        <i class="fa-solid fa-book-open-reader"></i> <span data-i18n="menu_guestbook">Guestbook</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <p>JAMIA RAHMANIA — Digital Archive</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-wrapper">
+        <img src="assets/images/hero-campus.svg" alt="Jamia Rahmania Building & Students" class="hero-bg-img" id="heroBannerImg" />
+        <div class="hero-gradient-overlay"></div>
+      </div>
+
+      <div class="hero-content reveal-up">
+        <!-- Arabic Bismillah -->
+        <div class="bismillah-calligraphy" lang="ar" dir="rtl">
+          بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+        </div>
+
+        <!-- Madrasa Emblem / Logo -->
+        <div class="hero-logo-3d">
+          <img src="assets/images/logo.svg" alt="Jamia Rahmania Official Crest" id="heroLogoImg" />
+        </div>
+
+        <!-- Institution Pill -->
+        <div class="institution-badge">
+          <i class="fa-solid fa-star-and-crescent"></i>
+          <span>JAMIA RAHMANIA</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="hero-main-title">OUR GOLDEN MEMORIES</h1>
+
+        <!-- Bengali Subtitle -->
+        <h2 class="hero-bn-subtitle" data-i18n="hero_bn_sub">আমাদের সোনালি স্মৃতির পাতা</h2>
+
+        <!-- English/Localized Tagline -->
+        <p class="hero-tagline" data-i18n="hero_tagline">The Unforgettable Journey of Jamia Rahmania</p>
+
+        <!-- Action Buttons -->
+        <div class="hero-actions">
+          <button class="btn-gold-3d" onclick="navigateToSection('photo-gallery')">
+            <i class="fa-solid fa-images"></i> <span data-i18n="btn_explore">স্মৃতির পাতা দেখুন</span>
+          </button>
+          <button class="btn-emerald-outline" onclick="navigateToSection('write-memories')">
+            <i class="fa-solid fa-feather-pointed"></i> <span data-i18n="btn_write">স্মৃতি লিখুন</span>
+          </button>
+        </div>
+
+        <!-- Quick Stats Ribbon -->
+        <div class="hero-stats-grid">
+          <div class="stat-card-3d">
+            <span class="stat-num" id="statPhotos">24+</span>
+            <span class="stat-label" data-i18n="stat_photos">সোনালি ছবি</span>
+          </div>
+          <div class="stat-card-3d">
+            <span class="stat-num" id="statMemories">18+</span>
+            <span class="stat-label" data-i18n="stat_memories">হৃদয়ের স্মৃতি</span>
+          </div>
+          <div class="stat-card-3d">
+            <span class="stat-num" id="statAudios">12+</span>
+            <span class="stat-label" data-i18n="stat_audios">অডিও অ্যালবাম</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT PHOTO GALLERY (3D IMAGE CAROUSEL + YEAR FILTER + LIGHTBOX) -->
+    <section id="photo-gallery" class="section-block section-emerald-dark">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="kicker_gallery">VISUAL ARCHIVE</span>
+          <h2 class="section-title" data-i18n="menu_photos">Student Photo Gallery</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+
+        <!-- Year Filter Pills -->
+        <div class="filter-bar" id="photoYearFilter">
+          <button class="filter-pill active" data-year="all" onclick="filterPhotos('all')">All Years</button>
+          <button class="filter-pill" data-year="2026" onclick="filterPhotos('2026')">2026</button>
+          <button class="filter-pill" data-year="2025" onclick="filterPhotos('2025')">2025</button>
+          <button class="filter-pill" data-year="2024" onclick="filterPhotos('2024')">2024</button>
+        </div>
+
+        <!-- 3D Interactive Image Carousel -->
+        <div class="carousel-3d-wrapper">
+          <button class="carousel-nav prev" onclick="rotateCarousel(-1)" aria-label="Previous Photo">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="carousel-3d-stage" id="photoCarousel3D">
+            <!-- Dynamically populated by JS -->
+          </div>
+          <button class="carousel-nav next" onclick="rotateCarousel(1)" aria-label="Next Photo">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Grid Thumbnails (Click to open Lightbox) -->
+        <div class="photo-grid" id="photoGrid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDENT VIDEO GALLERY -->
+    <section id="video-gallery" class="section-block section-cream">
+      <div class="container">
+        <div class="section-header dark-text reveal-up">
+          <span class="section-kicker" data-i18n="kicker_video">MOTION MEMORIES</span>
+          <h2 class="section-title" data-i18n="menu_videos">Student Video Gallery</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+
+        <div class="filter-bar dark-pills" id="videoYearFilter">
+          <button class="filter-pill active" data-year="all" onclick="filterVideos('all')">All Years</button>
+          <button class="filter-pill" data-year="2026" onclick="filterVideos('2026')">2026</button>
+          <button class="filter-pill" data-year="2025" onclick="filterVideos('2025')">2025</button>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLASSROOM MEMORIES (DISTINCT CARD DESIGN - FULL UNTRUNCATED TEXT) -->
+    <section id="classroom-memories" class="section-block section-emerald-mid">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker">DARUL ULUM &amp; DARSGAH</span>
+          <h2 class="section-title" data-i18n="menu_classroom">Classroom Memories</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="memories-stack classroom-theme" id="classroomList">
+          <!-- Full untruncated memory stories rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR TEACHERS (ROYAL GOLD & EMERALD HONOR CARDS) -->
+    <section id="our-teachers" class="section-block section-cream">
+      <div class="container">
+        <div class="section-header dark-text reveal-up">
+          <span class="section-kicker">ASATIZA-E-KERAM</span>
+          <h2 class="section-title" data-i18n="menu_teachers">Our Teachers</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="teachers-grid" id="teachersList">
+          <!-- Teachers tributes & profiles rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FRIENDS FOREVER (BROTHERHOOD JOURNAL DESIGN) -->
+    <section id="friends-forever" class="section-block section-emerald-dark">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker">UKHUWWAH &amp; BROTHERHOOD</span>
+          <h2 class="section-title" data-i18n="menu_friends">Friends Forever</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="memories-stack friends-theme" id="friendsList">
+          <!-- Full untruncated friendship stories rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROGRAMS & COMPETITIONS (STAGE & MAHFIL DESIGN) -->
+    <section id="programs-competitions" class="section-block section-cream">
+      <div class="container">
+        <div class="section-header dark-text reveal-up">
+          <span class="section-kicker">ANJUMAN &amp; ANNUAL MAHFIL</span>
+          <h2 class="section-title" data-i18n="menu_programs">Programs &amp; Competitions</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="memories-stack programs-theme" id="programsList">
+          <!-- Full untruncated program records rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAREWELL MEMORIES (EMOTIONAL PARCHMENT SCROLL DESIGN) -->
+    <section id="farewell-memories" class="section-block section-emerald-mid">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker">DASTARBANDI &amp; VIDA</span>
+          <h2 class="section-title" data-i18n="menu_farewell">Farewell Memories</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="memories-stack farewell-theme" id="farewellList">
+          <!-- Full untruncated farewell letters rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. YEAR WISE MEMORIES (TIMELINE DESIGN) -->
+    <section id="year-wise" class="section-block section-cream">
+      <div class="container">
+        <div class="section-header dark-text reveal-up">
+          <span class="section-kicker">CHRONICLES OF TIME</span>
+          <h2 class="section-title" data-i18n="menu_yearwise">Year Wise Memories</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="timeline-wrapper" id="yearWiseTimeline">
+          <!-- Chronological timeline rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SPECIAL MOMENTS (SPOTLIGHT GALLERY CARDS) -->
+    <section id="special-moments" class="section-block section-emerald-dark">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker">UNFORGETTABLE MILESTONES</span>
+          <h2 class="section-title" data-i18n="menu_special">Special Moments</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+        <div class="memories-stack special-theme" id="specialMomentsList">
+          <!-- Full untruncated special moments rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. WRITE YOUR MEMORIES & 12. GUESTBOOK -->
+    <section id="write-memories" class="section-block section-cream">
+      <div class="container">
+        <div class="section-header dark-text reveal-up">
+          <span class="section-kicker">SHARE YOUR HEART</span>
+          <h2 class="section-title" data-i18n="menu_write">Write Your Memories &amp; Guestbook</h2>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+
+        <div class="submission-grid">
+          <!-- Submission Form -->
+          <div class="form-card-3d">
+            <h3><i class="fa-solid fa-pen-fancy"></i> <span data-i18n="form_heading">আপনার স্মৃতি বা শুভেচ্ছা বার্তা লিখুন</span></h3>
+            <p class="form-note" data-i18n="form_note">জমা দেওয়ার পর অ্যাডমিনের অনুমোদনের সাথে সাথে এটি ওয়েবসাইটে প্রকাশিত হবে।</p>
+
+            <form id="guestbookForm" onsubmit="submitMemoryForm(event)">
+              <div class="form-group">
+                <label for="subName" data-i18n="lbl_name">আপনার নাম / ছাত্রের নাম *</label>
+                <input type="text" id="subName" required placeholder="যেমন: মুহাম্মদ আব্দুল্লাহ" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="subBatch" data-i18n="lbl_batch">ব্যাচ / সাল *</label>
+                  <input type="text" id="subBatch" required placeholder="যেমন: ২০২৬" />
+                </div>
+                <div class="form-group">
+                  <label for="subCategory" data-i18n="lbl_category">বিভাগ নির্বাচন করুন *</label>
+                  <select id="subCategory" required>
+                    <option value="guestbook">Guestbook (শুভেচ্ছা বার্তা)</option>
+                    <option value="classroom">Classroom Memories</option>
+                    <option value="teachers">Our Teachers</option>
+                    <option value="friends">Friends Forever</option>
+                    <option value="programs">Programs &amp; Competitions</option>
+                    <option value="farewell">Farewell Memories</option>
+                    <option value="special">Special Moments</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subTitle" data-i18n="lbl_title">স্মৃতির শিরোনাম *</label>
+                <input type="text" id="subTitle" required placeholder="স্মৃতির একটি সুন্দর শিরোনাম দিন" />
+              </div>
+
+              <div class="form-group">
+                <label for="subMessage" data-i18n="lbl_message">বিস্তারিত স্মৃতিচারণ (কোনো শব্দ সংক্ষিপ্ত করা হবে না) *</label>
+                <textarea id="subMessage" rows="6" required placeholder="জামিয়া রহমানিয়ার সেই সোনালি দিনগুলোর কথা বিস্তারিত লিখুন..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-gold-3d full-width" id="submitMemoryBtn">
+                <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btn_submit">স্মৃতি জমা দিন</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Approved Guestbook Wall -->
+          <div id="guestbook" class="guestbook-wall">
+            <h3><i class="fa-solid fa-book-open-reader"></i> <span data-i18n="menu_guestbook">Guestbook</span></h3>
+            <div class="guestbook-list" id="guestbookList">
+              <!-- Approved guestbook entries rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL AUDIO ALBUM (JUST ABOVE FOOTER — AUDIO ONLY, NO VIDEO) -->
+    <section id="golden-audio-album" class="audio-album-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker">SOULFUL RECITATIONS &amp; MELODIES</span>
+          <h2 class="section-title gold-shimmer">OUR GOLDEN AUDIO ALBUM</h2>
+          <p class="section-subtitle" data-i18n="audio_sub">কেরাত • গজল • বক্তৃতা • ছাত্রদের বিশেষ অডিও পরিবেশনা</p>
+          <div class="gold-divider"><span>❖</span></div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="audio-tabs" id="audioCategoryTabs">
+          <button class="audio-tab active" data-cat="all" onclick="filterAudio('all')">All Tracks</button>
+          <button class="audio-tab" data-cat="qirat" onclick="filterAudio('qirat')">কেরাত (Qirat)</button>
+          <button class="audio-tab" data-cat="gojol" onclick="filterAudio('gojol')">গজল (Gojol)</button>
+          <button class="audio-tab" data-cat="speech" onclick="filterAudio('speech')">বক্তৃতা (Speech)</button>
+          <button class="audio-tab" data-cat="other" onclick="filterAudio('other')">অন্যান্য (Others)</button>
+        </div>
+
+        <!-- 3D Rotating Vinyl / Disc Audio Player -->
+        <div class="audio-player-3d-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc-3d" id="vinylDisc3D">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <img src="assets/images/logo.svg" alt="Album Art" />
+                <span>JAMIA RAHMANIA</span>
+              </div>
+              <div class="vinyl-spindle"></div>
+            </div>
+          </div>
+
+          <div class="player-info-controls">
+            <span class="track-badge" id="currentTrackCat">কেরাত</span>
+            <h3 class="track-title" id="currentTrackTitle">সূরা আর-রহমান তিলাওয়াত</h3>
+            <p class="track-artist" id="currentTrackArtist">ক্বারী মুহাম্মদ ইউসুফ — ব্যাচ ২০২৬</p>
+
+            <!-- Progress Bar -->
+            <div class="audio-progress-wrap">
+              <span id="audioCurrentTime">0:00</span>
+              <input type="range" id="audioSeekBar" value="0" min="0" max="100" step="0.1" aria-label="Audio Seek" />
+              <span id="audioDuration">0:00</span>
+            </div>
+
+            <!-- Main Transport Controls (Play, Pause, Next, Previous, Volume) -->
+            <div class="transport-controls">
+              <button class="ctrl-btn" onclick="prevTrack()" aria-label="Previous Track">
+                <i class="fa-solid fa-backward-step"></i>
+              </button>
+              <button class="ctrl-btn play-pause-btn" id="playPauseBtn" onclick="togglePlayPause()" aria-label="Play or Pause">
+                <i class="fa-solid fa-play" id="playPauseIcon"></i>
+              </button>
+              <button class="ctrl-btn" onclick="nextTrack()" aria-label="Next Track">
+                <i class="fa-solid fa-forward-step"></i>
+              </button>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="volume-control-wrap">
+              <button class="vol-icon-btn" onclick="toggleMute()" aria-label="Mute or Unmute">
+                <i class="fa-solid fa-volume-high" id="volumeIcon"></i>
+              </button>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" aria-label="Volume Control" />
+            </div>
+
+            <!-- Hidden HTML5 Audio Element (Audio Only) -->
+            <audio id="mainAudioElement" preload="metadata"></audio>
+          </div>
+        </div>
+
+        <!-- Audio Playlist -->
+        <div class="audio-playlist" id="audioPlaylist">
+          <!-- Audio items rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.svg" alt="Jamia Rahmania Logo" />
+        <h3>OUR GOLDEN MEMORIES</h3>
+        <p class="bn-foot">আমাদের সোনালি স্মৃতির পাতা</p>
+        <p class="inst-foot">JAMIA RAHMANIA — The Unforgettable Journey of Jamia Rahmania</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 JAMIA RAHMANIA. All Rights Reserved.</p>
+        <p class="footer-note">Preserving Our Brotherhood &amp; Sacred Memories Forever</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTTOM-LEFT FIXED ADMIN BUTTON -->
+  <button class="floating-admin-btn" id="floatingAdminBtn" onclick="openAdminModal()" title="Admin Panel">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>Admin</span>
+  </button>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="imageLightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+      <img id="lightboxImg" src="" alt="Full Size Memory" />
+      <div class="lightbox-caption">
+        <span class="badge-gold" id="lightboxYear">2026</span>
+        <h4 id="lightboxTitle">Photo Title</h4>
+        <p id="lightboxDesc">Description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div class="modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+    <div class="video-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="video-player-container" id="videoPlayerContainer">
+        <!-- HTML5 Video or Embed injected here -->
+      </div>
+      <div class="lightbox-caption">
+        <span class="badge-gold" id="videoModalYear">2026</span>
+        <h4 id="videoModalTitle">Video Title</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL (MOBILE-FRIENDLY FULL MANAGEMENT) -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="admin-panel-box" onclick="event.stopPropagation()">
+      <div class="admin-header">
+        <div>
+          <h3><i class="fa-solid fa-crown"></i> JAMIA RAHMANIA — Admin Control</h3>
+          <span class="admin-role-badge" id="adminRoleDisplay">Not Logged In</span>
+        </div>
+        <button class="modal-close-btn static-close" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- STEP A: SECURE ADMIN LOGIN VIEW -->
+      <div id="adminLoginView" class="admin-body">
+        <div class="login-card">
+          <div class="login-icon"><i class="fa-solid fa-lock"></i></div>
+          <h4>নিরাপদ অ্যাডমিন লগইন</h4>
+          <p>Supabase Authentication-এর মাধ্যমে আপনার অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+
+          <div id="supabaseWarningBanner" class="warning-box hidden">
+            <strong><i class="fa-solid fa-triangle-exclamation"></i> Supabase সংযুক্ত নয় (Demo Mode):</strong>
+            <code>config.js</code> ফাইলে আপনার Supabase URL এবং Anon Key বসান।
+          </div>
+
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+              <label for="adminEmail">Admin Email</label>
+              <input type="email" id="adminEmail" required placeholder="admin@jamiarahmania.org" />
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <input type="password" id="adminPassword" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn-gold-3d full-width" id="adminLoginSubmitBtn">
+              <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP B: AUTHENTICATED ADMIN DASHBOARD VIEW -->
+      <div id="adminDashboardView" class="admin-body hidden">
+        <div class="admin-topbar-actions">
+          <span id="loggedInAdminEmail" class="admin-email-text"></span>
+          <button class="btn-danger-sm" onclick="handleAdminLogout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+
+        <!-- Mobile Scrollable Admin Tabs -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('tab-upload-media', this)">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Media Upload
+          </button>
+          <button class="admin-tab" onclick="switchAdminTab('tab-manage-memories', this)">
+            <i class="fa-solid fa-book-open"></i> স্মৃতি ও লেখা
+          </button>
+          <button class="admin-tab" onclick="switchAdminTab('tab-approvals', this)">
+            <i class="fa-solid fa-check-double"></i> Approval (<span id="pendingCountBadge">0</span>)
+          </button>
+          <button class="admin-tab" onclick="switchAdminTab('tab-students-gallery', this)">
+            <i class="fa-solid fa-users-gear"></i> ছাত্র ও গ্যালারি
+          </button>
+          <button class="admin-tab super-only" id="superAdminTabBtn" onclick="switchAdminTab('tab-admin-roles', this)">
+            <i class="fa-solid fa-user-shield"></i> Admin &amp; Handover
+          </button>
+        </div>
+
+        <!-- TAB 1: PHOTO, VIDEO & AUDIO UPLOAD -->
+        <div id="tab-upload-media" class="admin-tab-content active">
+          <h4><i class="fa-solid fa-photo-film"></i> ছবি, ভিডিও ও অডিও আপলোড (Supabase Storage)</h4>
+          <form id="mediaUploadForm" onsubmit="handleMediaUpload(event)" class="admin-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>মিডিয়ার ধরন (Media Type) *</label>
+                <select id="mediaType" onchange="toggleAudioCategoryField()" required>
+                  <option value="photo">ছবি (Student Photo Gallery)</option>
+                  <option value="video">ভিডিও (Student Video Gallery)</option>
+                  <option value="audio">অডিও (Our Golden Audio Album - Audio Only)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>সাল (Year) *</label>
+                <input type="text" id="mediaYear" value="2026" required />
+              </div>
+            </div>
+
+            <div class="form-group hidden" id="audioCatWrapper">
+              <label>অডিও বিভাগ (Audio Category) *</label>
+              <select id="mediaAudioCat">
+                <option value="qirat">কেরাত (Qirat)</option>
+                <option value="gojol">গজল (Gojol)</option>
+                <option value="speech">বক্তৃতা (Speech)</option>
+                <option value="other">অন্যান্য পরিবেশনা (Others)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>শিরোনাম (Title) *</label>
+              <input type="text" id="mediaTitle" required placeholder="যেমন: বার্ষিক মাহফিল ২০২৬" />
+            </div>
+
+            <div class="form-group">
+              <label>ছাত্রের নাম / শিল্পী / বিবরণ *</label>
+              <input type="text" id="mediaArtistOrDesc" required placeholder="ছাত্রের নাম বা সংক্ষিপ্ত বিবরণ" />
+            </div>
+
+            <div class="form-group">
+              <label>ফাইল নির্বাচন করুন (মোবাইল গ্যালারি / ফাইল ম্যানেজার থেকে) *</label>
+              <input type="file" id="mediaFile" accept="image/*,video/*,audio/*" required />
+            </div>
+
+            <button type="submit" class="btn-gold-3d full-width" id="uploadMediaBtn">
+              <i class="fa-solid fa-upload"></i> Upload করুন
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 2: ADD / EDIT MEMORIES & DATES -->
+        <div id="tab-manage-memories" class="admin-tab-content">
+          <h4><i class="fa-solid fa-pen-to-square"></i> নতুন স্মৃতি যুক্ত করুন বা সম্পাদনা করুন</h4>
+          <form id="adminMemoryForm" onsubmit="handleAdminSaveMemory(event)" class="admin-form">
+            <input type="hidden" id="editMemoryId" value="" />
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>সেকশন / বিভাগ *</label>
+                <select id="adminMemSection" required>
+                  <option value="classroom">Classroom Memories</option>
+                  <option value="teachers">Our Teachers</option>
+                  <option value="friends">Friends Forever</option>
+                  <option value="programs">Programs &amp; Competitions</option>
+                  <option value="farewell">Farewell Memories</option>
+                  <option value="yearwise">Year Wise Memories</option>
+                  <option value="special">Special Moments</option>
+                  <option value="guestbook">Guestbook</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>তারিখ ও সাল (Date &amp; Year) *</label>
+                <input type="text" id="adminMemDate" required placeholder="যেমন: ১২ ডিসেম্বর ২০২৬" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ছাত্র বা উস্তাদের নাম *</label>
+              <input type="text" id="adminMemAuthor" required placeholder="নাম লিখুন" />
+            </div>
+
+            <div class="form-group">
+              <label>শিরোনাম *</label>
+              <input type="text" id="adminMemTitle" required placeholder="শিরোনাম লিখুন" />
+            </div>
+
+            <div class="form-group">
+              <label>সম্পূর্ণ লেখা (কোনো অংশ সংক্ষিপ্ত করা হবে না) *</label>
+              <textarea id="adminMemBody" rows="5" required placeholder="সম্পূর্ণ স্মৃতিচারণ লিখুন..."></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <button type="submit" class="btn-gold-3d">
+                <i class="fa-solid fa-floppy-disk"></i> Save Memory
+              </button>
+              <button type="button" class="btn-emerald-outline dark-outline" onclick="resetAdminMemoryForm()">
+                Clear Form
+              </button>
+            </div>
+          </form>
+
+          <hr class="admin-hr" />
+          <h5>বিদ্যমান স্মৃতিসমূহ (Edit / Delete)</h5>
+          <div id="adminMemoriesList" class="admin-manage-list"></div>
+        </div>
+
+        <!-- TAB 3: GUESTBOOK & STUDENT SUBMISSION APPROVAL -->
+        <div id="tab-approvals" class="admin-tab-content">
+          <h4><i class="fa-solid fa-user-check"></i> অপেক্ষমাণ ছাত্র ও গেস্টবুক জমা (Pending Approvals)</h4>
+          <div id="pendingSubmissionsList" class="admin-manage-list">
+            <p class="muted-text">কোনো অপেক্ষমাণ জমা নেই।</p>
+          </div>
+        </div>
+
+        <!-- TAB 4: STUDENT DIRECTORY & GALLERY MANAGEMENT -->
+        <div id="tab-students-gallery" class="admin-tab-content">
+          <h4><i class="fa-solid fa-user-graduate"></i> ছাত্রদের নাম ও তথ্য যুক্ত / পরিবর্তন করুন</h4>
+          <form id="studentForm" onsubmit="handleSaveStudent(event)" class="admin-form">
+            <input type="hidden" id="editStudentId" value="" />
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>ছাত্রের নাম *</label>
+                <input type="text" id="stuName" required placeholder="ছাত্রের পূর্ণ নাম" />
+              </div>
+              <div class="form-group">
+                <label>ব্যাচ / শ্রেণি *</label>
+                <input type="text" id="stuBatch" required placeholder="দাওরায়ে হাদিস ২০২৬" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ঠিকানা / পরিচিতি / ভূমিকা</label>
+              <input type="text" id="stuBio" placeholder="যেমন: আমীর, আঞ্জুমান / জেলা" />
+            </div>
+            <button type="submit" class="btn-gold-3d">
+              <i class="fa-solid fa-user-plus"></i> ছাত্রের তথ্য সংরক্ষণ করুন
+            </button>
+          </form>
+
+          <div id="adminStudentsList" class="admin-manage-list"></div>
+
+          <hr class="admin-hr" />
+          <h4><i class="fa-solid fa-images"></i> গ্যালারি মিডিয়া পরিচালনা (Delete Media)</h4>
+          <div id="adminMediaList" class="admin-manage-list"></div>
+        </div>
+
+        <!-- TAB 5: SUPER ADMIN ONLY — ADMIN MANAGEMENT & NEXT BATCH HANDOVER -->
+        <div id="tab-admin-roles" class="admin-tab-content">
+          <div class="super-admin-banner">
+            <i class="fa-solid fa-shield-cat"></i>
+            <div>
+              <strong>Super Admin Control Zone</strong>
+              <p>প্রথমে Supabase Auth-এ নতুন ব্যবহারকারী তৈরি করুন। তারপর তার User UID দিয়ে Editor Admin যুক্ত বা দায়িত্ব হস্তান্তর করুন।</p>
+            </div>
+          </div>
+
+          <form id="createAdminForm" onsubmit="handleAddAdminRole(event)" class="admin-form">
+            <h5>নতুন Admin যুক্ত / Permission পরিবর্তন করুন</h5>
+            <div class="form-group">
+              <label>নতুন অ্যাডমিনের Supabase User UID (আগে Auth-এ ইউজার তৈরি করুন) *</label>
+              <input type="text" id="newAdminEmail" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Role নির্বাচন করুন *</label>
+                <select id="newAdminRole">
+                  <option value="editor_admin">Editor Admin</option>
+                  <option value="super_admin">Super Admin</option>
+                </select>
+              </div>
+
+            </div>
+
+            <button type="submit" class="btn-gold-3d full-width">
+              <i class="fa-solid fa-user-shield"></i> Admin যুক্ত / আপডেট করুন
+            </button>
+          </form>
+
+          <hr class="admin-hr" />
+          <h5>বর্তমান Admin তালিকা</h5>
+          <div id="adminUsersList" class="admin-manage-list"></div>
+
+          <hr class="admin-hr" />
+          <div class="handover-box">
+            <h5><i class="fa-solid fa-handshake-angle"></i> পরবর্তী ব্যাচের কাছে Admin দায়িত্ব হস্তান্তর (Batch Handover)</h5>
+            <p>নতুন ব্যাচের দায়িত্বপ্রাপ্ত ছাত্রকে <strong>Super Admin</strong> বানিয়ে আপনার বর্তমান অ্যাক্সেস হস্তান্তর করুন।</p>
+            <div class="form-group">
+              <label>পরবর্তী ব্যাচের প্রধান অ্যাডমিনের Supabase User UID *</label>
+              <input type="text" id="handoverEmail" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+            </div>
+            <button type="button" class="btn-danger-full" onclick="handleBatchHandover()">
+              <i class="fa-solid fa-key"></i> পরবর্তী ব্যাচের কাছে Super Admin হস্তান্তর করুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Main Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
