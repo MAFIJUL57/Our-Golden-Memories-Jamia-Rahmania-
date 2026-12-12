@@ -1,0 +1,6 @@
+-- IMPORTANT: This project already has its Supabase tables, policies and buckets.
+-- Do NOT run the old starter schema on your existing project.
+-- For the additional columns and safe policies required by this website, review
+-- and run COMPATIBILITY_MIGRATION.sql only after taking a backup.
+-- The legacy starter SQL is retained as LEGACY_DATABASE_NOT_FOR_EXISTING_PROJECT.sql
+-- for reference only; it creates a different schema and must not be run.
