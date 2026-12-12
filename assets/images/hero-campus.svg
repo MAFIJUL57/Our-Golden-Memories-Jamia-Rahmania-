@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031E15"/>
+      <stop offset="50%" stop-color="#073B2B"/>
+      <stop offset="100%" stop-color="#02150E"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8E489"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <!-- Islamic Arch Pattern -->
+  <path d="M150 600 L150 250 Q150 120 300 80 Q450 120 450 250 L450 600" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.25"/>
+  <path d="M750 600 L750 250 Q750 120 900 80 Q1050 120 1050 250 L1050 600" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.25"/>
+  <path d="M400 600 L400 220 Q400 80 600 30 Q800 80 800 220 L800 600" fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.4"/>
+  <!-- Stylized Madrasa Dome Silhouette -->
+  <path d="M510 380 C510 310, 600 260, 600 260 C600 260, 690 310, 690 380 Z" fill="url(#goldGrad)" opacity="0.25"/>
+  <rect x="460" y="380" width="280" height="140" fill="url(#goldGrad)" opacity="0.18"/>
+  <rect x="425" y="290" width="20" height="230" fill="url(#goldGrad)" opacity="0.25"/>
+  <rect x="755" y="290" width="20" height="230" fill="url(#goldGrad)" opacity="0.25"/>
+  <text x="600" y="560" font-family="sans-serif" font-size="18" fill="#D4AF37" text-anchor="middle" opacity="0.7" letter-spacing="4">JAMIA RAHMANIA CAMPUS &amp; BROTHERHOOD</text>
+</svg>
